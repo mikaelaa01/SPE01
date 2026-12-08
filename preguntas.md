@@ -8,3 +8,7 @@ Si se elimina la función alarm(1) de dentro del manejador, el proceso recibirá
 3. ¿Por qué cree que es necesario declarar la variable global como volatile?
 
 Es necesario declarar la variable global como volatile, ya que, de lo contrario, se podrían utilizar valores desactualizados o incorrectos. volatile le indica al compilador que el valor de la variable puede modificarse de manera inesperada cuando llega una señal y se ejecuta el manejador. De esta manera, se evita que el compilador realice optimizaciones que impidan consultar el valor actualizado de la variable.
+
+4. ¿Qué diferencia fundamental existe entre usar sleep() y usar alarm() + pause()?
+
+La función sleep() nos permite dormir al proceso durante un tiempo determinado y, una vez transcurrido ese tiempo, continuar con su ejecución normal si no ha sido interrumpido. Por otro lado, alarm() sirve para programar el envío de una señal después de un tiempo establecido, mientras que pause() duerme al proceso indefinidamente hasta recibir una señal adecuada. La diferencia fundamental es que sleep() se basa en la espera de un tiempo determinado, mientras que la combinación de alarm() y pause() permite que el proceso reaccione ante una señal y ejecute una acción específica mediante un manejador.
